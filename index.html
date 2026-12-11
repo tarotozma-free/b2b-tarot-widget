@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>화이트라벨 타로 위젯 · ㈜오즈마 B2B</title>
+<meta name="description" content="브랜드 색·로고·CTA만 바꾸면 우리 몰 전용 '오늘의 타로' 위젯이 완성됩니다. iframe 한 줄로 카페24·아임웹·노션·앱에 바로 삽입. 22장 메이저 아르카나 + 행운 컬러 커머스 연동." />
+<meta property="og:title" content="화이트라벨 타로 위젯 · ㈜오즈마" />
+<meta property="og:description" content="iframe 한 줄로 끝나는 브랜드 타로 위젯. 라이브 빌더에서 30초 만에 미리보기." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
+<style>
+  :root{
+    --ink:#14101f;
+    --ink-2:#2b2340;
+    --muted:#6b6580;
+    --brand:#6D28D9;
+    --brand-2:#A855F7;
+    --brand-soft:#f4efff;
+    --line:#e8e4f2;
+    --bg:#ffffff;
+    --bg-2:#faf8ff;
+    --ok:#16a34a;
+    --radius:20px;
+    --max:1140px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.55;
+    letter-spacing:-.01em;
+  }
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--brand);background:var(--brand-soft);
+    border:1px solid #e3d8ff;border-radius:999px;padding:6px 12px;
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.86);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:-.02em;text-decoration:none;font-size:15px}
+  .logo .mark{
+    width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--brand),var(--brand-2));color:#fff;font-size:14px;
+  }
+  .logo small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+  nav .links{display:flex;gap:22px;margin-left:auto;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+  nav .links a{text-decoration:none;opacity:.8}
+  nav .links a:hover{opacity:1;color:var(--brand)}
+  nav .cta-sm{
+    text-decoration:none;background:var(--ink);color:#fff;
+    font-size:13px;font-weight:800;padding:9px 15px;border-radius:11px;
+  }
+  @media(max-width:820px){nav .links{display:none}}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    background:
+      radial-gradient(900px 420px at 12% -10%, rgba(168,85,247,.35), transparent 62%),
+      radial-gradient(700px 380px at 92% 0%, rgba(109,40,217,.42), transparent 60%),
+      linear-gradient(180deg,#171029 0%, #1c1332 60%, #14101f 100%);
+    color:#fff;padding:74px 0 84px;position:relative;overflow:hidden;
+  }
+  header.hero::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px);
+    background-size:26px 26px;opacity:.35;pointer-events:none;
+    mask-image:radial-gradient(600px 300px at 70% 30%, #000, transparent 75%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:46px;align-items:center;position:relative;z-index:1}
+  .hero .eyebrow{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.20);color:#e9dcff}
+  h1{font-size:clamp(30px,4.2vw,47px);line-height:1.16;letter-spacing:-.035em;margin:16px 0 0;font-weight:900}
+  h1 em{font-style:normal;background:linear-gradient(100deg,#d8b4fe,#a78bfa 55%,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:16px;line-height:1.72;color:#c9c1e0;margin:20px 0 0;max-width:520px}
+  .hero .btns{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    font-size:14.5px;font-weight:800;padding:14px 22px;border-radius:13px;border:1px solid transparent;
+    transition:transform .15s ease,filter .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:#fff;color:#17102a}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.28)}
+  .hero .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .fact{
+    font-size:11.5px;font-weight:700;color:#d6cdf0;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+    border-radius:8px;padding:6px 10px;
+  }
+  .hero-visual{position:relative}
+  .hero-visual .phone{
+    width:100%;max-width:330px;margin:0 auto;
+    border-radius:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);
+    background:#fff;overflow:hidden;border:1px solid rgba(255,255,255,.35);
+  }
+  .hero-visual iframe{display:block;width:100%;height:470px;border:0;background:transparent}
+  .hero-visual .badge{
+    position:absolute;right:-6px;bottom:18px;
+    background:#fff;color:#17102a;border-radius:14px;padding:10px 13px;
+    font-size:11px;font-weight:800;box-shadow:0 16px 30px -14px rgba(0,0,0,.55);
+    line-height:1.35;
+  }
+  .hero-visual .badge b{display:block;font-size:13px;color:var(--brand)}
+  @media(max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .hero-visual{order:-1}
+    .hero-visual iframe{height:430px}
+    header.hero{padding:52px 0 62px}
+  }
+
+  /* ---------- section base ---------- */
+  section{padding:76px 0}
+  section.alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:660px;margin-bottom:36px}
+  h2{font-size:clamp(23px,2.7vw,33px);letter-spacing:-.03em;line-height:1.24;margin:12px 0 0;font-weight:900}
+  .sec-head p{color:var(--muted);font-size:15px;margin:12px 0 0;line-height:1.7}
+
+  /* ---------- builder ---------- */
+  .builder{display:grid;grid-template-columns:1fr 400px;gap:26px;align-items:start}
+  .panel{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:0 18px 40px -30px rgba(23,19,34,.4);
+  }
+  .field{margin-bottom:15px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:block;font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:6px;letter-spacing:-.005em}
+  .field label span{font-weight:600;color:var(--muted);font-size:11px}
+  input[type=text],input[type=url],select{
+    width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;
+    font-family:inherit;font-size:13.5px;color:var(--ink);background:#fff;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input[type=text]:focus,input[type=url]:focus,select:focus{
+    outline:0;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(168,85,247,.14);
+  }
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .color-row{display:flex;align-items:center;gap:9px}
+  input[type=color]{
+    width:46px;height:42px;padding:0;border:1px solid var(--line);border-radius:11px;
+    background:#fff;cursor:pointer;
+  }
+  .swatches{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .swatches button{
+    width:24px;height:24px;border-radius:50%;border:2px solid #fff;cursor:pointer;
+    box-shadow:0 0 0 1px var(--line);
+  }
+  .swatches button:hover{transform:scale(1.1)}
+  .seg{display:inline-flex;background:#f3f0fa;border-radius:11px;padding:3px;gap:3px}
+  .seg button{
+    border:0;background:transparent;padding:7px 14px;border-radius:8px;
+    font-family:inherit;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;
+  }
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px -2px rgba(0,0,0,.18)}
+  .check{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .check input{width:16px;height:16px;accent-color:var(--brand)}
+
+  .preview-col{position:sticky;top:78px}
+  .preview-frame{
+    background:linear-gradient(180deg,#f6f2ff,#efe9fb);
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px;display:flex;justify-content:center;
+    box-shadow:0 22px 50px -34px rgba(23,19,34,.6);
+  }
+  .preview-frame iframe{width:100%;max-width:392px;height:648px;border:0;border-radius:18px;background:transparent}
+  .preview-note{font-size:11px;color:var(--muted);text-align:center;margin-top:9px}
+
+  .code-box{margin-top:22px}
+  .code-head{display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+  .code-head strong{font-size:12.5px;font-weight:800}
+  .code-head .spacer{margin-left:auto}
+  .tab{
+    border:1px solid var(--line);background:#fff;border-radius:9px;
+    font-family:inherit;font-size:11.5px;font-weight:800;color:var(--muted);
+    padding:6px 10px;cursor:pointer;
+  }
+  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  textarea{
+    width:100%;min-height:104px;resize:vertical;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11.5px;line-height:1.62;color:#2b2340;
+    background:#fbfaff;border:1px solid var(--line);border-radius:12px;padding:13px;
+  }
+  .copy-btn{
+    border:0;background:var(--brand);color:#fff;border-radius:9px;
+    font-family:inherit;font-size:12.5px;font-weight:800;padding:8px 14px;cursor:pointer;
+  }
+  .copy-btn.done{background:var(--ok)}
+  .mini-links{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
+  .mini-links a{font-size:12px;font-weight:700;color:var(--brand);text-decoration:none;border-bottom:1px solid #ddd0ff}
+  @media(max-width:980px){
+    .builder{grid-template-columns:1fr}
+    .preview-col{position:static;order:-1}
+    .preview-frame iframe{height:600px}
+  }
+
+  /* ---------- value cards ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:960px){.grid3,.grid4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.grid3,.grid4{grid-template-columns:1fr}}
+  .vcard{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;
+  }
+  .vcard .ico{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:var(--brand-soft);color:var(--brand);font-size:18px;margin-bottom:13px;
+  }
+  .vcard h3{font-size:15.5px;margin:0 0 7px;letter-spacing:-.02em;font-weight:900}
+  .vcard p{font-size:13px;line-height:1.66;color:var(--muted);margin:0}
+  .vcard .kpi{margin-top:12px;font-size:11.5px;font-weight:800;color:var(--brand)}
+
+  /* ---------- usecase ---------- */
+  .uc{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .uc .tag{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--brand);text-transform:uppercase}
+  .uc h3{font-size:14.5px;margin:0;font-weight:900;letter-spacing:-.02em}
+  .uc p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.62}
+  .uc .ex{
+    margin-top:auto;font-size:11.5px;line-height:1.55;
+    background:var(--brand-soft);border-radius:10px;padding:9px 11px;color:#4b3a75;font-weight:600;
+  }
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{position:relative;padding-left:52px}
+  .step::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;left:0;top:0;
+    width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:var(--ink);color:#fff;font-weight:900;font-size:14px;
+  }
+  .step h3{font-size:15px;margin:6px 0 6px;font-weight:900;letter-spacing:-.02em}
+  .step p{font-size:13px;color:var(--muted);margin:0;line-height:1.66}
+
+  /* ---------- pricing ---------- */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  @media(max-width:960px){.plans{grid-template-columns:1fr}}
+  .plan{
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;
+    display:flex;flex-direction:column;position:relative;
+  }
+  .plan.pick{border:2px solid var(--brand);box-shadow:0 26px 60px -40px rgba(109,40,217,.75)}
+  .plan .flag{
+    position:absolute;top:-12px;left:24px;background:var(--brand);color:#fff;
+    font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:5px 11px;border-radius:999px;
+  }
+  .plan h3{font-size:14px;margin:0;font-weight:900;letter-spacing:-.01em}
+  .plan .price{margin:12px 0 2px;font-size:30px;font-weight:900;letter-spacing:-.04em;line-height:1.1}
+  .plan .price small{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .plan .price-note{font-size:11.5px;color:var(--muted);font-weight:600}
+  .plan ul{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:9px}
+  .plan li{font-size:12.8px;line-height:1.5;color:var(--ink-2);padding-left:20px;position:relative}
+  .plan li::before{content:"✓";position:absolute;left:0;top:-1px;color:var(--brand);font-weight:900;font-size:12px}
+  .plan li.off{color:#a9a3bb}
+  .plan li.off::before{content:"–";color:#c9c3d8}
+  .plan .btn{margin-top:22px;justify-content:center;width:100%}
+  .plan .btn-primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .plan .btn-outline{background:#fff;color:var(--ink);border-color:var(--line)}
+  .billing{
+    margin-top:16px;font-size:12px;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:6px 16px;
+  }
+  .billing b{color:var(--ink-2)}
+
+  /* ---------- spec table ---------- */
+  .spec{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+  @media(max-width:760px){.spec{grid-template-columns:1fr}}
+  .spec div{padding:15px 18px;border-bottom:1px solid var(--line);font-size:13px}
+  .spec div:nth-child(odd){background:#fbfaff;font-weight:800;color:var(--ink-2);width:auto}
+  .spec div:nth-child(even){color:var(--muted)}
+  @media(min-width:761px){
+    .spec div:nth-child(odd){border-right:1px solid var(--line)}
+  }
+
+  /* ---------- faq ---------- */
+  details.faq{border-bottom:1px solid var(--line);padding:16px 2px}
+  details.faq summary{
+    list-style:none;cursor:pointer;font-size:14.5px;font-weight:800;letter-spacing:-.02em;
+    display:flex;align-items:center;gap:10px;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::before{content:"Q";color:var(--brand);font-weight:900;font-size:12px}
+  details.faq[open] summary::before{content:"A"}
+  details.faq p{font-size:13.2px;color:var(--muted);line-height:1.75;margin:10px 0 0 22px}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  @media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+  .contact-card{
+    background:linear-gradient(150deg,#1c1332,#2a1b4a 60%,#3a2363);
+    color:#fff;border-radius:22px;padding:30px;position:relative;overflow:hidden;
+  }
+  .contact-card::after{
+    content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(168,85,247,.55),transparent 70%);
+  }
+  .contact-card h3{margin:0;font-size:21px;letter-spacing:-.03em;font-weight:900;position:relative}
+  .contact-card p{color:#cfc6e8;font-size:13.5px;line-height:1.7;margin:12px 0 0;position:relative}
+  .contact-card .mail{
+    display:inline-flex;align-items:center;gap:8px;margin-top:20px;
+    background:#fff;color:#17102a;text-decoration:none;font-weight:900;font-size:14px;
+    padding:13px 18px;border-radius:12px;position:relative;
+  }
+  .form-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+  .form-card h3{margin:0 0 4px;font-size:16px;font-weight:900;letter-spacing:-.02em}
+  .form-card .hint{font-size:12px;color:var(--muted);margin:0 0 16px}
+  .form-card .field{margin-bottom:12px}
+  .form-card textarea{min-height:88px;font-family:inherit;font-size:13px;background:#fff}
+  .form-foot{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .form-foot small{font-size:11px;color:var(--muted);line-height:1.45}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;background:#fbfaff}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  footer p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.7}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid #e2dcf0}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <span class="mark">✦</span>
+      <span>OZMA TAROT<small>WHITE LABEL WIDGET</small></span>
+    </a>
+    <div class="links">
+      <a href="#builder">라이브 빌더</a>
+      <a href="#usecase">도입 사례</a>
+      <a href="#pricing">요금제</a>
+      <a href="#spec">기술 사양</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="cta-sm" href="#contact">도입 문의</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">B2B · WHITE LABEL TAROT WIDGET</span>
+      <h1>브랜드 색 하나만 바꾸면,<br /><em>우리 몰 전용 타로</em>가 됩니다.</h1>
+      <p class="lead">
+        22장 메이저 아르카나 기반 <b>‘오늘의 타로’</b> 위젯. iframe 한 줄이면 카페24·아임웹·스마트스토어·노션·앱 웹뷰에 바로 붙습니다.
+        결과로 나온 <b>행운 컬러</b>가 자연스럽게 상품·쿠폰 CTA로 이어집니다.
+      </p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#builder">30초 만에 미리보기 →</a>
+        <a class="btn btn-ghost" href="#pricing">요금제 보기</a>
+      </div>
+      <div class="facts">
+        <span class="fact">iframe 1줄 · 설치 0분</span>
+        <span class="fact">외부 라이브러리 0개</span>
+        <span class="fact">KO / EN</span>
+        <span class="fact">라이트 / 다크</span>
+        <span class="fact">개인정보 수집 없음</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone">
+        <iframe src="widget.html?brand=MUSE%20BEAUTY&color=%23E11D74&cta_text=%EC%98%A4%EB%8A%98%EC%9D%98%20%ED%96%89%EC%9A%B4%20%EC%BB%AC%EB%9F%AC%20%EC%83%81%ED%92%88%20%EB%B3%B4%EA%B8%B0&cta_url=https%3A%2F%2Fozfortune.site&theme=light&lang=ko&headline=%EC%98%A4%EB%8A%98%2C%20%EB%82%B4%20%EC%BB%AC%EB%9F%AC%EB%8A%94%3F"
+                title="화이트라벨 타로 위젯 미리보기" loading="lazy"></iframe>
+      </div>
+      <div class="badge"><b>브랜드 컬러 1개</b>로 전체 테마 자동 생성</div>
+    </div>
+  </div>
+</header>
+
+<section id="builder">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">LIVE BUILDER</span>
+      <h2>지금, 우리 브랜드로 바꿔 보세요</h2>
+      <p>왼쪽 값을 바꾸면 오른쪽 위젯이 즉시 바뀝니다. 마음에 들면 아래 코드를 복사해 그대로 붙여넣기만 하면 끝입니다. 설치비도, 개발자도 필요 없습니다.</p>
+    </div>
+
+    <div class="builder">
+      <div>
+        <div class="panel">
+          <div class="row2">
+            <div class="field">
+              <label for="fBrand">브랜드명</label>
+              <input id="fBrand" type="text" value="MUSE BEAUTY" placeholder="예: 뮤즈뷰티" />
+            </div>
+            <div class="field">
+              <label for="fSub">상단 영문 태그 <span>(선택)</span></label>
+              <input id="fSub" type="text" value="Daily Tarot" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fHead">헤드라인 문구 <span>(비우면 기본 문구)</span></label>
+            <input id="fHead" type="text" value="오늘, 내 컬러는?" />
+          </div>
+
+          <div class="field">
+            <label for="fColor">포인트 컬러</label>
+            <div class="color-row">
+              <input id="fColorPick" type="color" value="#E11D74" aria-label="포인트 컬러 선택" />
+              <input id="fColor" type="text" value="#E11D74" spellcheck="false" />
+            </div>
+            <div class="swatches" id="swatches"></div>
+          </div>
+
+          <div class="field">
+            <label for="fCtaText">CTA 버튼 문구</label>
+            <input id="fCtaText" type="text" value="오늘의 행운 컬러 상품 보기" />
+          </div>
+
+          <div class="field">
+            <label for="fCtaUrl">CTA 링크 <span>(상품·기획전·쿠폰 URL)</span></label>
+            <input id="fCtaUrl" type="url" value="https://ozfortune.site" spellcheck="false" />
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label>테마</label>
+              <div class="seg" id="segTheme">
+                <button type="button" data-v="light" class="on">라이트</button>
+                <button type="button" data-v="dark">다크</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>언어</label>
+              <div class="seg" id="segLang">
+                <button type="button" data-v="ko" class="on">한국어</button>
+                <button type="button" data-v="en">English</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fLogo">로고 이미지 URL <span>(선택 · 없으면 이니셜 배지)</span></label>
+            <input id="fLogo" type="url" value="" placeholder="https://…/logo.png" spellcheck="false" />
+          </div>
+
+          <div class="field">
+            <label class="check"><input id="fCredit" type="checkbox" checked /> 하단 제작사 표기 포함 <span style="font-weight:600;color:#6b6580">(표기 유지 시 무료 사용 가능)</span></label>
+          </div>
+        </div>
+
+        <div class="code-box">
+          <div class="code-head">
+            <strong>삽입 코드</strong>
+            <div class="seg" id="segCode" style="margin-left:4px">
+              <button type="button" data-v="iframe" class="on">iframe 1줄</button>
+              <button type="button" data-v="auto">자동 높이</button>
+            </div>
+            <span class="spacer"></span>
+            <button class="copy-btn" id="copyCode" type="button">코드 복사</button>
+          </div>
+          <textarea id="embedCode" readonly spellcheck="false"></textarea>
+          <div class="mini-links">
+            <a id="openWidget" href="widget.html" target="_blank" rel="noopener">위젯만 새 창에서 열기 →</a>
+            <a id="copyUrl" href="#">위젯 URL 복사</a>
+            <a href="#spec">붙이는 위치별 가이드 보기 →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-col">
+        <div class="preview-frame">
+          <iframe id="preview" src="widget.html" title="화이트라벨 위젯 라이브 미리보기"></iframe>
+        </div>
+        <p class="preview-note">고객이 실제로 보게 되는 화면 그대로입니다 · 모바일 기준</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">WHY IT WORKS</span>
+      <h2>“오늘의 운세”는 스크롤을 멈추게 합니다</h2>
+      <p>할인 배너는 무시해도, 내 이야기로 읽히는 한 장은 눌러 봅니다. 그리고 그 결과가 곧 상품 링크가 됩니다.</p>
+    </div>
+    <div class="grid3">
+      <div class="vcard">
+        <div class="ico">⏱</div>
+        <h3>체류·재방문을 만드는 콘텐츠</h3>
+        <p>카드를 뒤집고 결과를 읽는 20~40초 동안 고객은 페이지에 머뭅니다. 매일 결과가 달라져 재방문 이유가 생깁니다.</p>
+        <div class="kpi">카드 뽑기 → 결과 → CTA의 한 흐름</div>
+      </div>
+      <div class="vcard">
+        <div class="ico">🎨</div>
+        <h3>행운 컬러가 곧 상품</h3>
+        <p>결과에 브랜드 상품과 연결되는 컬러를 함께 보여줍니다. “오늘의 행운 컬러”를 그대로 기획전·쿠폰 링크로 보냅니다.</p>
+        <div class="kpi">뷰티·패션 카테고리와 궁합이 좋습니다</div>
+      </div>
+      <div class="vcard">
+        <div class="ico">🧩</div>
+        <h3>개발·유지보수 없이 브랜드 자산</h3>
+        <p>색·로고·문구·링크만 넣으면 우리 브랜드 위젯이 됩니다. 서버도, 앱 배포도, SDK 연동도 필요 없습니다.</p>
+        <div class="kpi">iframe 한 줄 · 설치 0분</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="usecase">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">USE CASES</span>
+      <h2>어디에 붙이면 가장 잘 맞을까요</h2>
+      <p>같은 위젯이라도 문구와 CTA만 바꾸면 업종에 맞는 도구가 됩니다. 아래는 실제 제안 시나리오입니다.</p>
+    </div>
+    <div class="grid4">
+      <div class="uc">
+        <span class="tag">Beauty · Fashion</span>
+        <h3>자사몰 이벤트</h3>
+        <p>신상품·기획전 페이지 상단에 ‘오늘의 행운 컬러’ 위젯을 붙입니다.</p>
+        <div class="ex">CTA 예: “오늘의 행운 컬러 립 보기” → 컬렉션 페이지</div>
+      </div>
+      <div class="uc">
+        <span class="tag">Cafe · F&amp;B</span>
+        <h3>매장·QR 이벤트</h3>
+        <p>테이블 QR로 오늘의 타로를 뽑고, 결과 화면에서 시즌 메뉴로 연결합니다.</p>
+        <div class="ex">CTA 예: “오늘의 행운 컬러 디저트 주문” → 주문 페이지</div>
+      </div>
+      <div class="uc">
+        <span class="tag">Wellness · App</span>
+        <h3>커뮤니티·멤버십</h3>
+        <p>앱 웹뷰·공지 탭에 매일 다른 카드 한 장을 띄웁니다.</p>
+        <div class="ex">CTA 예: “오늘의 리추얼 챌린지 참여” → 앱 딥링크</div>
+      </div>
+      <div class="uc">
+        <span class="tag">Agency · Popup</span>
+        <h3>팝업·이벤트 대행</h3>
+        <p>브랜드별 위젯을 하루 만에 세팅해 팝업 현장과 랜딩에 함께 씁니다.</p>
+        <div class="ex">CTA 예: “현장 쿠폰 받기” → 쿠폰 페이지</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">3 STEPS</span>
+      <h2>도입은 세 단계, 하루면 끝</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>브랜드 정보 입력</h3>
+        <p>브랜드명·포인트 컬러·CTA 문구·링크만 알려주시면 됩니다. 위 빌더에서 직접 바꾸셔도 됩니다.</p>
+      </div>
+      <div class="step">
+        <h3>iframe 코드 삽입</h3>
+        <p>HTML을 붙일 수 있는 곳이면 어디든. 카페24·아임웹·워드프레스·노션 임베드·앱 웹뷰 모두 가능합니다.</p>
+      </div>
+      <div class="step">
+        <h3>이벤트 운영·교체</h3>
+        <p>기획전이 바뀌면 CTA 링크만 교체하면 됩니다. 필요하면 저희가 대신 수정해 드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">PRICING</span>
+      <h2>필요한 만큼만, 명확하게</h2>
+      <p>단기 이벤트는 1회, 상시 운영은 월 구독으로. 모든 금액은 부가세 별도이며 ㈜오즈마 전자세금계산서 발행·법인카드 결제가 가능합니다.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>이벤트 단기</h3>
+        <div class="price">300,000<small>원 / 1회</small></div>
+        <div class="price-note">최대 7일 운영 · 기획전·팝업·시즌 이벤트</div>
+        <ul>
+          <li>브랜드 컬러·로고·문구·CTA 1회 세팅</li>
+          <li>이벤트 전용 위젯 링크 + QR 이미지</li>
+          <li>카페24·아임웹·노션 등 삽입 가이드</li>
+          <li>GA4 등 고객사 스크립트 연동 확인</li>
+          <li class="off">상시 운영·월 단위 업데이트</li>
+        </ul>
+        <a class="btn btn-outline" href="#contact">이벤트로 문의하기</a>
+      </div>
+      <div class="plan pick">
+        <span class="flag">가장 많이 선택</span>
+        <h3>스탠다드</h3>
+        <div class="price">99,000<small>원 / 월</small></div>
+        <div class="price-note">상시 운영 · 최소 3개월 권장</div>
+        <ul>
+          <li>상시 위젯 + 브랜드 커스텀 전체</li>
+          <li>KO/EN · 라이트/다크 테마</li>
+          <li>월 1회 문구·CTA·컬러 업데이트</li>
+          <li>하단 제작사 표기 제거</li>
+          <li>이메일 기술 지원 (영업일 1일 내)</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">도입 상담 신청</a>
+      </div>
+      <div class="plan">
+        <h3>엔터프라이즈</h3>
+        <div class="price">별도<small> 견적</small></div>
+        <div class="price-note">자체 덱·API·다국어 확장</div>
+        <ul>
+          <li>커스텀 덱 (78장 풀덱·자체 이미지)</li>
+          <li>JSON 결과 API · 자사 시스템 연동</li>
+          <li>전용 도메인 (widget.고객사.com)</li>
+          <li>다국어 추가 · 브랜드 보이스 문구 설계</li>
+          <li>계약서·SLA·전자세금계산서</li>
+        </ul>
+        <a class="btn btn-outline" href="#contact">견적 요청</a>
+      </div>
+    </div>
+    <div class="billing">
+      <span><b>결제</b> 전자세금계산서 / 법인카드 / 계좌이체</span>
+      <span><b>표기 유지 시</b> 셀프 테스트 사용은 무료</span>
+      <span><b>해지</b> 월 단위, 다음 결제일 전 통보</span>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="spec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">SPEC &amp; EMBED</span>
+      <h2>기술 사양과 붙이는 방법</h2>
+      <p>별도 서버·DB·쿠키가 없습니다. 정적 파일 하나라 고객사 보안 검토도 간단합니다.</p>
+    </div>
+    <div class="spec">
+      <div>구성</div><div>widget.html 단일 파일 (외부 라이브러리·폰트 요청 0건)</div>
+      <div>카드 데이터</div><div>메이저 아르카나 22장 · 한/영 제목·키워드·조언·행운 컬러</div>
+      <div>URL 파라미터</div><div>brand, sub, color, headline, cta_text, cta_url, theme, lang, logo, credit, daily</div>
+      <div>지원 플랫폼</div><div>카페24 · 아임웹 · 스마트스토어(HTML 위젯) · 워드프레스 · 노션 임베드 · 앱 웹뷰</div>
+      <div>반응형</div><div>320px ~ 데스크톱. iframe 폭에 맞춰 자동 조정</div>
+      <div>개인정보</div><div>회원정보·쿠키·위치 수집 없음. 결과는 방문자 브라우저에서만 계산</div>
+      <div>호스팅</div><div>GitHub Pages (또는 고객사 CDN에 파일 업로드 가능)</div>
+      <div>커스텀</div><div>색·로고·문구·링크 무제한 변경, 필요 시 전용 도메인 연결</div>
+    </div>
+
+    <div style="margin-top:26px" class="panel">
+      <div class="code-head"><strong>붙이는 위치별 요약</strong></div>
+      <ul style="font-size:13px;color:#4b4560;line-height:1.9;margin:6px 0 0;padding-left:18px">
+        <li><b>카페24</b> — 디자인 편집 → 해당 페이지에 ‘HTML’ 위젯 추가 후 코드 붙여넣기</li>
+        <li><b>아임웹</b> — 위젯 추가 → ‘코드 실행’ 위젯에 붙여넣기</li>
+        <li><b>스마트스토어</b> — 상품 상세 HTML 편집 또는 스토어 디자인 HTML 영역에 삽입</li>
+        <li><b>노션</b> — <code>/embed</code> → 위젯 URL 붙여넣기 (iframe 코드가 아닌 URL)</li>
+        <li><b>워드프레스</b> — 커스텀 HTML 블록에 붙여넣기</li>
+        <li><b>앱 웹뷰</b> — WebView에 위젯 URL 로드 (자동 높이 스크립트 사용 권장)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <details class="faq" open>
+      <summary>정말 코드 한 줄로 끝나나요?</summary>
+      <p>네. 위 빌더에서 값을 바꾼 뒤 ‘iframe 1줄’ 코드를 복사해 붙여넣으면 바로 동작합니다. 서버 설치, API 키 발급, 앱 심사 모두 필요 없습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>우리 브랜드 로고와 폰트도 쓸 수 있나요?</summary>
+      <p>로고는 이미지 URL 한 줄로 넣을 수 있습니다. 폰트는 기본적으로 방문자 기기 폰트를 사용해 로딩이 가장 빠르고, 특정 폰트 지정이 필요하면 엔터프라이즈에서 맞춰 드립니다.</p>
+    </details>
+    <details class="faq">
+      <summary>타로 결과가 상품 판매에 정말 도움이 되나요?</summary>
+      <p>위젯은 ‘오늘의 행운 컬러’를 결과에 함께 보여주고, 그 아래 CTA 버튼을 브랜드 기획전·쿠폰으로 연결합니다. 관심이 생긴 순간에 바로 상품으로 이동시키는 구조입니다. 실제 전환율은 브랜드·상품·문구에 따라 달라지므로, 도입 후 고객사 애널리틱스로 확인하시는 것을 권합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>22장뿐인가요? 78장 전체 덱도 가능한가요?</summary>
+      <p>기본은 메이저 아르카나 22장입니다. 78장 풀덱, 자체 제작 카드 이미지, 브랜드 전용 해석 문구는 엔터프라이즈에서 제작합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>개인정보나 쿠키를 수집하나요?</summary>
+      <p>수집하지 않습니다. 방문자가 뽑은 카드는 브라우저 안에서만 계산되고 어디에도 저장·전송되지 않습니다. 별도 동의 배너가 필요 없습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>결과를 우리 쪽 데이터로 받아볼 수 있나요?</summary>
+      <p>기본 위젯은 데이터를 외부로 보내지 않습니다. 뽑기 수 같은 지표는 고객사 GA4·GTM에 이벤트를 걸어 확인하실 수 있고, 세팅을 도와드립니다. 서버 수집형 통계가 필요하면 엔터프라이즈 API로 제공합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>세금계산서·법인카드 결제가 되나요?</summary>
+      <p>가능합니다. ㈜오즈마 명의로 전자세금계산서를 발행하며, 법인카드·계좌이체 모두 지원합니다. 계약서가 필요하시면 표준 계약서를 보내드립니다.</p>
+    </details>
+  </div>
+</section>
+
+<section class="alt" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>우리 브랜드로 한 번 붙여 보시겠어요?</h3>
+        <p>브랜드명과 원하는 CTA 링크만 보내주시면, 세팅된 위젯 링크를 24시간 안에 만들어 드립니다. 도입 전 테스트는 무료입니다.</p>
+        <p style="font-size:12.5px;color:#b7abd6">㈜오즈마 · 대표 장세나 · ozfortune.site</p>
+        <a class="mail" id="mailtoMain" href="mailto:ozmaj@naver.com">✉ ozmaj@naver.com</a>
+      </div>
+
+      <div class="form-card">
+        <h3>도입 문의 작성</h3>
+        <p class="hint">작성 후 ‘메일로 보내기’를 누르면 메일 앱에 내용이 채워집니다.</p>
+        <div class="field"><label for="qCompany">회사 / 브랜드명</label><input id="qCompany" type="text" placeholder="예: 뮤즈뷰티" /></div>
+        <div class="field"><label for="qContact">담당자 연락처 <span>(이메일 또는 전화)</span></label><input id="qContact" type="text" placeholder="name@company.com" /></div>
+        <div class="field"><label for="qPlan">관심 요금제</label>
+          <select id="qPlan">
+            <option>이벤트 단기 (30만 원 / 1회)</option>
+            <option>스탠다드 (9.9만 원 / 월)</option>
+            <option>엔터프라이즈 (별도 견적)</option>
+            <option>아직 모름 · 상담 희망</option>
+          </select>
+        </div>
+        <div class="field"><label for="qMsg">하고 싶은 이야기</label><textarea id="qMsg" placeholder="예: 12월 크리스마스 기획전에 붙이고 싶어요. CTA는 신상 립 컬렉션으로."></textarea></div>
+        <div class="form-foot">
+          <button class="copy-btn" id="sendMail" type="button">메일로 보내기</button>
+          <small>보내기 전에 메일 앱에서 내용을 확인·수정할 수 있습니다.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <b>㈜오즈마</b> · 대표 장세나 · 사업자 정보는 계약 시 제공<br />
+      문의 <a href="mailto:ozmaj@naver.com">ozmaj@naver.com</a> · <a href="https://ozfortune.site" target="_blank" rel="noopener">ozfortune.site</a>
+    </p>
+    <p>© 2026 OZMA. White Label Tarot Widget.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var LIVE_BASE = "https://sen3434-lab.github.io/b2b-tarot-widget/";
+  var isFile = location.protocol === "file:";
+  var baseDir = isFile
+    ? LIVE_BASE
+    : location.origin + location.pathname.replace(/[^/]*$/, "");
+
+  var state = {
+    brand: "MUSE BEAUTY",
+    sub: "Daily Tarot",
+    color: "#E11D74",
+    headline: "오늘, 내 컬러는?",
+    cta_text: "오늘의 행운 컬러 상품 보기",
+    cta_url: "https://ozfortune.site",
+    theme: "light",
+    lang: "ko",
+    logo: "",
+    credit: true,
+    codeMode: "iframe"
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- swatch presets ---------- */
+  var PRESETS = ["#E11D74", "#6D28D9", "#0EA5E9", "#16A34A", "#F59E0B", "#111827", "#B91C1C", "#0F766E"];
+  var sw = $("swatches");
+  PRESETS.forEach(function (c) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.style.background = c;
+    b.title = c;
+    b.setAttribute("aria-label", "컬러 " + c);
+    b.addEventListener("click", function () { setColor(c); });
+    sw.appendChild(b);
+  });
+
+  function normalizeHex(v) {
+    v = String(v || "").trim();
+    if (!v) return "#6D28D9";
+    if (v[0] !== "#") v = "#" + v;
+    if (/^#[0-9a-fA-F]{3}$/.test(v)) {
+      v = "#" + v[1] + v[1] + v[2] + v[2] + v[3] + v[3];
+    }
+    return /^#[0-9a-fA-F]{6}$/.test(v) ? v.toUpperCase() : null;
+  }
+
+  function setColor(c) {
+    var n = normalizeHex(c);
+    if (!n) return;
+    state.color = n;
+    $("fColor").value = n;
+    $("fColorPick").value = n;
+    update();
+  }
+
+  /* ---------- build url ---------- */
+  function buildQuery(forEmbed) {
+    var p = new URLSearchParams();
+    p.set("brand", state.brand || "OZMA TAROT");
+    if (state.sub) p.set("sub", state.sub);
+    p.set("color", state.color);
+    if (state.headline) p.set("headline", state.headline);
+    p.set("cta_text", state.cta_text || "자세히 보기");
+    p.set("cta_url", state.cta_url || "https://ozfortune.site");
+    p.set("theme", state.theme);
+    p.set("lang", state.lang);
+    if (state.logo) p.set("logo", state.logo);
+    if (!state.credit) p.set("credit", "off");
+    return p.toString();
+  }
+
+  function widgetUrl() {
+    return baseDir + "widget.html?" + buildQuery();
+  }
+
+  function embedIframe() {
+    var u = widgetUrl().replace(/#/g, "%23");
+    return '<iframe\n  src="' + u + '"\n  width="100%" height="690"\n  style="width:100%;max-width:440px;height:690px;border:0;border-radius:22px;display:block;margin:0 auto"\n  title="' + (state.brand || "오늘의 타로") + ' 오늘의 타로"\n  loading="lazy"></iframe>';
+  }
+
+  function embedAuto() {
+    var u = widgetUrl().replace(/#/g, "%23").replace(/&/g, "&amp;");
+    return '<!-- 1) 이 스크립트를 한 번만 -->\n<script src="' + baseDir.replace(/#/g, "%23") + 'embed.js"><\/script>\n\n<!-- 2) 원하는 위치에 -->\n<div class="ozma-tarot" data-src="' + u + '"></div>';
+  }
+
+  function update() {
+    var url = widgetUrl();
+    $("preview").src = url;
+    $("openWidget").href = url;
+    $("embedCode").value = state.codeMode === "auto" ? embedAuto() : embedIframe();
+  }
+
+  /* ---------- bindings ---------- */
+  function bindText(id, key) {
+    var el = $(id);
+    el.addEventListener("input", function () {
+      state[key] = el.value;
+      update();
+    });
+  }
+  bindText("fBrand", "brand");
+  bindText("fSub", "sub");
+  bindText("fHead", "headline");
+  bindText("fCtaText", "cta_text");
+  bindText("fCtaUrl", "cta_url");
+  bindText("fLogo", "logo");
+
+  $("fColor").addEventListener("input", function () {
+    var n = normalizeHex(this.value);
+    if (n) {
+      state.color = n;
+      $("fColorPick").value = n;
+      update();
+    }
+  });
+  $("fColorPick").addEventListener("input", function () { setColor(this.value); });
+
+  $("fCredit").addEventListener("change", function () {
+    state.credit = this.checked;
+    update();
+  });
+
+  function bindSeg(id, key) {
+    var box = $(id);
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-v]");
+      if (!b) return;
+      box.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      state[key] = b.dataset.v;
+      update();
+    });
+  }
+  bindSeg("segTheme", "theme");
+  bindSeg("segLang", "lang");
+  bindSeg("segCode", "codeMode");
+
+  function flash(btn, text) {
+    var old = btn.textContent;
+    btn.textContent = text;
+    btn.classList.add("done");
+    setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1400);
+  }
+
+  $("copyCode").addEventListener("click", function () {
+    var ta = $("embedCode");
+    ta.select();
+    ta.setSelectionRange(0, 99999);
+    var done = function () { flash($("copyCode"), "복사됨 ✓"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(done, function () { try { document.execCommand("copy"); done(); } catch (e) {} });
+    } else {
+      try { document.execCommand("copy"); done(); } catch (e) {}
+    }
+  });
+
+  $("copyUrl").addEventListener("click", function (e) {
+    e.preventDefault();
+    var u = widgetUrl();
+    var done = function () { flash($("copyUrl"), "링크 복사됨 ✓"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(u).then(done, function () {});
+    }
+  });
+
+  /* ---------- contact form -> mailto ---------- */
+  $("sendMail").addEventListener("click", function () {
+    var company = $("qCompany").value.trim() || "(회사명 미기재)";
+    var contact = $("qContact").value.trim() || "(연락처 미기재)";
+    var plan = $("qPlan").value;
+    var msg = $("qMsg").value.trim();
+    var subject = "[화이트라벨 타로 위젯 도입 문의] " + company;
+    var body = "회사/브랜드: " + company + "\n담당자 연락처: " + contact + "\n관심 요금제: " + plan + "\n\n" + (msg || "(하고 싶은 이야기 없음)") + "\n\n---\n발신: ozfortune.site 화이트라벨 타로 위젯 도입 문의";
+    location.href = "mailto:ozmaj@naver.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+
+  update();
+
+  /* ---------- auto-resize support for iframes we own ---------- */
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.type !== "ozma-tarot-height") return;
+    var f = $("preview");
+    if (e.source === f.contentWindow && d.height > 200) {
+      f.style.height = Math.min(820, d.height + 4) + "px";
+    }
+  });
+})();
+</script>
+</body>
+</html>
